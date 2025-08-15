@@ -1,0 +1,4338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#3b82f6">
+    <title>Mod Comparison Results - 2025-08-15 12:24:21</title>
+    <style>
+    
+/* Modern Design System */
+:root {
+  --color-removed: #fee2e2;
+  --color-added: #dcfce7;
+  --color-updated: #fef3c7;
+  --color-unchanged: #f3f4f6;
+  --color-primary: #3b82f6;
+  --color-secondary: #6b7280;
+  --color-danger: #ef4444;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --border-radius: 8px;
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f9fafb;
+  color: #374151;
+  line-height: 1.6;
+}
+
+.dark-theme {
+  --color-removed: #991b1b;
+  --color-added: #065f46;
+  --color-updated: #92400e;
+  --color-unchanged: #4b5563;
+  --color-primary: #60a5fa;
+  --color-secondary: #9ca3af;
+  background: #111827;
+  color: #f3f4f6;
+}
+
+.dark-theme .header {
+  background: #1f2937;
+  border-bottom-color: #374151;
+}
+
+.dark-theme .sidebar,
+.dark-theme .content-area {
+  background: #1f2937;
+}
+
+.dark-theme .search-input {
+  background: #374151;
+  border-color: #4b5563;
+  color: #f3f4f6;
+}
+
+.dark-theme .search-input:focus {
+  border-color: var(--color-primary);
+}
+
+.dark-theme .toolbar {
+  background: #374151;
+  border-bottom-color: #4b5563;
+}
+
+.dark-theme .bulk-action {
+  background: #374151;
+  border-color: #4b5563;
+  color: #f3f4f6;
+}
+
+.dark-theme .bulk-action:hover {
+  background: #4b5563;
+}
+
+.dark-theme .mod-card {
+  border-bottom-color: #374151;
+}
+
+.dark-theme .mod-card:hover {
+  background: #374151;
+}
+
+.dark-theme .action-bar {
+  background: #1f2937;
+  border-top-color: #374151;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+}
+
+/* Header */
+.header {
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  padding: var(--spacing-lg) 0;
+  margin-bottom: var(--spacing-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+
+.header h1 {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.theme-toggle {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+
+.theme-toggle:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+/* Navigation Tabs */
+.tab-navigation {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xl);
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.tab-button {
+  background: none;
+  border: none;
+  padding: var(--spacing-md) var(--spacing-lg);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-secondary);
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.tab-button:hover {
+  color: var(--color-primary);
+}
+
+.tab-button.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.tab-count {
+  background: var(--color-secondary);
+  color: white;
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 10px;
+  margin-left: var(--spacing-xs);
+}
+
+.tab-button.active .tab-count {
+  background: var(--color-primary);
+}
+
+/* Sidebar */
+.main-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--spacing-xl);
+  align-items: start;
+}
+
+.sidebar {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-card);
+  position: sticky;
+  top: var(--spacing-lg);
+}
+
+.search-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.search-input {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid #d1d5db;
+  border-radius: var(--border-radius);
+  font-size: 0.875rem;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.1);
+}
+
+/* Statistics */
+.statistics {
+  margin-bottom: var(--spacing-lg);
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.stat-item:last-child {
+  border-bottom: none;
+}
+
+.stat-label {
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+
+.stat-value {
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+}
+
+.stat-value.removed { background: var(--color-removed); }
+.stat-value.added { background: var(--color-added); }
+
+/* Filters */
+.filter-section {
+  margin-bottom: var(--spacing-lg);
+}
+
+.filter-group {
+  margin-bottom: var(--spacing-md);
+}
+
+.filter-title {
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-secondary);
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xs) 0;
+}
+
+.filter-option input[type="checkbox"] {
+  margin: 0;
+}
+
+/* Content Area */
+.content-area {
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.bulk-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.bulk-action {
+  background: none;
+  border: 1px solid #d1d5db;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+
+.bulk-action:hover {
+  background: #f3f4f6;
+  border-color: var(--color-primary);
+}
+
+.view-options {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.view-toggle {
+  background: none;
+  border: 1px solid #d1d5db;
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.view-toggle.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+/* Mod List */
+.mod-list {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.mod-card {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md);
+  border-bottom: 1px solid #f3f4f6;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.mod-card:hover {
+  background: #f9fafb;
+}
+
+.mod-card:last-child {
+  border-bottom: none;
+}
+
+.mod-card.removed { border-left: 4px solid var(--color-danger); }
+.mod-card.added { border-left: 4px solid var(--color-success); }
+
+.mod-checkbox {
+  margin-right: var(--spacing-md);
+  cursor: pointer;
+}
+
+.mod-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.platform-icon {
+  font-size: 1.25rem;
+  margin-right: var(--spacing-sm);
+}
+
+.mod-info {
+  flex: 1;
+}
+
+.mod-name {
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.mod-name:hover {
+  text-decoration: underline;
+}
+
+.mod-meta {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xs);
+  font-size: 0.875rem;
+  color: var(--color-secondary);
+}
+
+.mod-status {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.mod-status.removed { background: var(--color-removed); }
+.mod-status.added { background: var(--color-added); }
+
+/* Action Bar */
+.action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-lg);
+  background: white;
+  border-top: 1px solid #e5e7eb;
+  box-shadow: 0 -4px 6px -1px rgb(0 0 0 / 0.1);
+  position: sticky;
+  bottom: 0;
+}
+
+.selection-info {
+  font-weight: 500;
+  color: var(--color-secondary);
+}
+
+.export-controls {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.export-button {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.export-button:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.export-dropdown {
+  position: relative;
+}
+
+.export-menu {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+  min-width: 200px;
+  z-index: 1000;
+  margin-bottom: var(--spacing-sm);
+}
+
+.export-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.export-option:hover {
+  background: #f3f4f6;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+  
+  .sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: var(--spacing-md);
+  }
+  
+  .header-content {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .tab-navigation {
+    flex-wrap: wrap;
+  }
+  
+  .toolbar {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .action-bar {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+}
+
+/* Utility Classes */
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Loading States */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl);
+  color: var(--color-secondary);
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #f3f4f6;
+  border-top: 2px solid var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: var(--spacing-sm);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <h1>🔧 Mod Comparison Tool</h1>
+            <button id="theme-toggle" class="theme-toggle">🌙 Dark Theme</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <nav class="tab-navigation">
+            <button class="tab-button active" data-tab="removed">
+                🗑️ Removed <span class="tab-count">9</span>
+            </button>
+            <button class="tab-button" data-tab="added">
+                ➕ Added <span class="tab-count">165</span>
+            </button>
+        </nav>
+
+        <div class="main-layout">
+            <aside class="sidebar">
+                <div class="search-section">
+                    <h3>🔍 Search & Filter</h3>
+                    <input type="text" id="search-input" class="search-input" 
+                           placeholder="Search mods..." autocomplete="off">
+                </div>
+
+                <div class="statistics">
+                    <h3>📊 Statistics</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Old Total:</span>
+                        <span class="stat-value">426</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">New Total:</span>
+                        <span class="stat-value">615</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Removed:</span>
+                        <span class="stat-value removed">9</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Added:</span>
+                        <span class="stat-value added">165</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Unchanged:</span>
+                        <span class="stat-value">417</span>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h3>🏷️ Platforms</h3>
+                    
+                <div class="filter-option">
+                    <input type="checkbox" class="platform-filter" value="curseforge" id="filter-curseforge">
+                    <label for="filter-curseforge">🔥 Curseforge (193)</label>
+                </div>
+            
+                <div class="filter-option">
+                    <input type="checkbox" class="platform-filter" value="github" id="filter-github">
+                    <label for="filter-github">🐙 Github (64)</label>
+                </div>
+            
+                <div class="filter-option">
+                    <input type="checkbox" class="platform-filter" value="mcreator" id="filter-mcreator">
+                    <label for="filter-mcreator">⚒️ Mcreator (5)</label>
+                </div>
+            
+                <div class="filter-option">
+                    <input type="checkbox" class="platform-filter" value="modrinth" id="filter-modrinth">
+                    <label for="filter-modrinth">📦 Modrinth (19)</label>
+                </div>
+            
+                <div class="filter-option">
+                    <input type="checkbox" class="platform-filter" value="other" id="filter-other">
+                    <label for="filter-other">🔗 Other (310)</label>
+                </div>
+            
+                </div>
+            </aside>
+
+            <main class="content-area">
+                <div class="toolbar">
+                    <div class="bulk-actions">
+                        <button id="select-all" class="bulk-action">Select All</button>
+                        <button id="select-none" class="bulk-action">Select None</button>
+                        <button id="invert-selection" class="bulk-action">Invert</button>
+                    </div>
+                    <div class="view-options">
+                        <span>View:</span>
+                        <button class="view-toggle active" data-view="list">📋</button>
+                        <button class="view-toggle" data-view="grid">⊞</button>
+                        <button class="view-toggle" data-view="compact">≡</button>
+                    </div>
+                </div>
+
+                <div class="mod-list">
+                    
+        <div class="mod-card removed" 
+             data-name="BetterF3" 
+             data-platform="curseforge" 
+             data-status="removed">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="BetterF3" 
+                       data-full="BetterF3 (https://www.curseforge.com/projects/401648)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/projects/401648" target="_blank" class="mod-name">BetterF3</a>
+                <div class="mod-meta">
+                    <span class="mod-status removed">removed</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card removed" 
+             data-name="DefaultSettings" 
+             data-platform="curseforge" 
+             data-status="removed">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="DefaultSettings" 
+                       data-full="DefaultSettings (https://www.curseforge.com/projects/318012)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/projects/318012" target="_blank" class="mod-name">DefaultSettings</a>
+                <div class="mod-meta">
+                    <span class="mod-status removed">removed</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card removed" 
+             data-name="EuphoriaPatcher" 
+             data-platform="curseforge" 
+             data-status="removed">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="EuphoriaPatcher" 
+                       data-full="EuphoriaPatcher (https://www.curseforge.com/projects/915902)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/projects/915902" target="_blank" class="mod-name">EuphoriaPatcher</a>
+                <div class="mod-meta">
+                    <span class="mod-status removed">removed</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card removed" 
+             data-name="JCPlugin" 
+             data-platform="curseforge" 
+             data-status="removed">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="JCPlugin" 
+                       data-full="JCPlugin (https://www.curseforge.com/projects/659192)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/projects/659192" target="_blank" class="mod-name">JCPlugin</a>
+                <div class="mod-meta">
+                    <span class="mod-status removed">removed</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card removed" 
+             data-name="Kotlin for Forge" 
+             data-platform="curseforge" 
+             data-status="removed">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Kotlin for Forge" 
+                       data-full="Kotlin for Forge (https://www.curseforge.com/projects/351264)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/projects/351264" target="_blank" class="mod-name">Kotlin for Forge</a>
+                <div class="mod-meta">
+                    <span class="mod-status removed">removed</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card removed" 
+             data-name="Model Gap Fix" 
+             data-platform="curseforge" 
+             data-status="removed">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Model Gap Fix" 
+                       data-full="Model Gap Fix (https://www.curseforge.com/projects/676136)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/projects/676136" target="_blank" class="mod-name">Model Gap Fix</a>
+                <div class="mod-meta">
+                    <span class="mod-status removed">removed</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card removed" 
+             data-name="PackMenu" 
+             data-platform="curseforge" 
+             data-status="removed">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="PackMenu" 
+                       data-full="PackMenu (https://www.curseforge.com/projects/358191)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/projects/358191" target="_blank" class="mod-name">PackMenu</a>
+                <div class="mod-meta">
+                    <span class="mod-status removed">removed</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card removed" 
+             data-name="Scalable Cat&#x27;s Force" 
+             data-platform="curseforge" 
+             data-status="removed">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Scalable Cat&#x27;s Force" 
+                       data-full="Scalable Cat&#x27;s Force (https://www.curseforge.com/projects/320926)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/projects/320926" target="_blank" class="mod-name">Scalable Cat&#x27;s Force</a>
+                <div class="mod-meta">
+                    <span class="mod-status removed">removed</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card removed" 
+             data-name="Simple Backups" 
+             data-platform="curseforge" 
+             data-status="removed">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Simple Backups" 
+                       data-full="Simple Backups (https://www.curseforge.com/projects/583228)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/projects/583228" target="_blank" class="mod-name">Simple Backups</a>
+                <div class="mod-meta">
+                    <span class="mod-status removed">removed</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Alex&#x27;s Caves" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Alex&#x27;s Caves" 
+                       data-full="Alex&#x27;s Caves">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Alex&#x27;s Caves</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Alex&#x27;s Caves: Stuff &amp; Torpedoes" 
+             data-platform="mcreator" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Alex&#x27;s Caves: Stuff &amp; Torpedoes" 
+                       data-full="Alex&#x27;s Caves: Stuff &amp; Torpedoes (https://mcreator.net)">
+            </label>
+            <span class="platform-icon">⚒️</span>
+            <div class="mod-info">
+                <a href="https://mcreator.net" target="_blank" class="mod-name">Alex&#x27;s Caves: Stuff &amp; Torpedoes</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">mcreator</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Alex&#x27;s Delight" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Alex&#x27;s Delight" 
+                       data-full="Alex&#x27;s Delight">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Alex&#x27;s Delight</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Alex&#x27;s Mobs" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Alex&#x27;s Mobs" 
+                       data-full="Alex&#x27;s Mobs (https://www.curseforge.com/minecraft/mc-mods/alexs-mobs)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/alexs-mobs" target="_blank" class="mod-name">Alex&#x27;s Mobs</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Alex&#x27;s Mobs - Naturalist Compat" 
+             data-platform="modrinth" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Alex&#x27;s Mobs - Naturalist Compat" 
+                       data-full="Alex&#x27;s Mobs - Naturalist Compat (https://modrinth.com/mod/alexs-mobs-naturalist-compat)">
+            </label>
+            <span class="platform-icon">📦</span>
+            <div class="mod-info">
+                <a href="https://modrinth.com/mod/alexs-mobs-naturalist-compat" target="_blank" class="mod-name">Alex&#x27;s Mobs - Naturalist Compat</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">modrinth</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Alshanex Familiars Mod" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Alshanex Familiars Mod" 
+                       data-full="Alshanex Familiars Mod">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Alshanex Familiars Mod</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="AmbientSounds" 
+             data-platform="modrinth" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="AmbientSounds" 
+                       data-full="AmbientSounds (https://modrinth.com/mod/ambientsounds)">
+            </label>
+            <span class="platform-icon">📦</span>
+            <div class="mod-info">
+                <a href="https://modrinth.com/mod/ambientsounds" target="_blank" class="mod-name">AmbientSounds</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">modrinth</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Apotheosis Modern Ragnarok: Zero" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Apotheosis Modern Ragnarok: Zero" 
+                       data-full="Apotheosis Modern Ragnarok: Zero">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Apotheosis Modern Ragnarok: Zero</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Apotheotic Additions" 
+             data-platform="mcreator" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Apotheotic Additions" 
+                       data-full="Apotheotic Additions (https://mcreator.net)">
+            </label>
+            <span class="platform-icon">⚒️</span>
+            <div class="mod-info">
+                <a href="https://mcreator.net" target="_blank" class="mod-name">Apotheotic Additions</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">mcreator</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Ars Nouveau&#x27;s Flavors &amp; Delight" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Ars Nouveau&#x27;s Flavors &amp; Delight" 
+                       data-full="Ars Nouveau&#x27;s Flavors &amp; Delight">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Ars Nouveau&#x27;s Flavors &amp; Delight</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="AutoModpack bootstrap" 
+             data-platform="modrinth" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="AutoModpack bootstrap" 
+                       data-full="AutoModpack bootstrap (https://modrinth.com/mod/automodpack)">
+            </label>
+            <span class="platform-icon">📦</span>
+            <div class="mod-info">
+                <a href="https://modrinth.com/mod/automodpack" target="_blank" class="mod-name">AutoModpack bootstrap</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">modrinth</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Biomancy 2" 
+             data-platform="modrinth" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Biomancy 2" 
+                       data-full="Biomancy 2 (https://modrinth.com/mod/biomancy)">
+            </label>
+            <span class="platform-icon">📦</span>
+            <div class="mod-info">
+                <a href="https://modrinth.com/mod/biomancy" target="_blank" class="mod-name">Biomancy 2</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">modrinth</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="BotanyPotsTiers" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="BotanyPotsTiers" 
+                       data-full="BotanyPotsTiers (https://www.curseforge.com/minecraft/mc-mods/botany-pots-tiers)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/botany-pots-tiers" target="_blank" class="mod-name">BotanyPotsTiers</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="CBC Advanced Technology" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="CBC Advanced Technology" 
+                       data-full="CBC Advanced Technology">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">CBC Advanced Technology</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="CBC Modern Warfare" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="CBC Modern Warfare" 
+                       data-full="CBC Modern Warfare">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">CBC Modern Warfare</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="CC: VS" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="CC: VS" 
+                       data-full="CC: VS">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">CC: VS</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="CC:C Bridge" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="CC:C Bridge" 
+                       data-full="CC:C Bridge (https://cccbridge.kleinbox.dev/)">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <a href="https://cccbridge.kleinbox.dev/" target="_blank" class="mod-name">CC:C Bridge</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="CCLink" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="CCLink" 
+                       data-full="CCLink">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">CCLink</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Caged Mobs" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Caged Mobs" 
+                       data-full="Caged Mobs (https://www.curseforge.com/minecraft/mc-mods/caged-mobs)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/caged-mobs" target="_blank" class="mod-name">Caged Mobs</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Celestisynth" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Celestisynth" 
+                       data-full="Celestisynth">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Celestisynth</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Centrifuge Tiers Reproduced" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Centrifuge Tiers Reproduced" 
+                       data-full="Centrifuge Tiers Reproduced (https://www.curseforge.com/minecraft/mc-mods/centrifuge-tiers-reproduced)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/centrifuge-tiers-reproduced" target="_blank" class="mod-name">Centrifuge Tiers Reproduced</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Cerulean" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Cerulean" 
+                       data-full="Cerulean (https://github.com/txnimc/Cerulean/)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/txnimc/Cerulean/" target="_blank" class="mod-name">Cerulean</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Chunky" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Chunky" 
+                       data-full="Chunky (https://github.com/pop4959/Chunky)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/pop4959/Chunky" target="_blank" class="mod-name">Chunky</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Citadel" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Citadel" 
+                       data-full="Citadel (https://github.com/Alex-the-666/Citadel)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/Alex-the-666/Citadel" target="_blank" class="mod-name">Citadel</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Clockwork: Create x Valkyrien Skies" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Clockwork: Create x Valkyrien Skies" 
+                       data-full="Clockwork: Create x Valkyrien Skies">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Clockwork: Create x Valkyrien Skies</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Cluttered" 
+             data-platform="mcreator" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Cluttered" 
+                       data-full="Cluttered (https://mcreator.net)">
+            </label>
+            <span class="platform-icon">⚒️</span>
+            <div class="mod-info">
+                <a href="https://mcreator.net" target="_blank" class="mod-name">Cluttered</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">mcreator</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Cobweb" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Cobweb" 
+                       data-full="Cobweb (https://github.com/crystal-nest/cobweb/tree/1.20.1)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/crystal-nest/cobweb/tree/1.20.1" target="_blank" class="mod-name">Cobweb</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Common Networking" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Common Networking" 
+                       data-full="Common Networking">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Common Networking</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Control Craft" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Control Craft" 
+                       data-full="Control Craft">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Control Craft</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Copies &amp; Cats" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Copies &amp; Cats" 
+                       data-full="Copies &amp; Cats">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Copies &amp; Cats</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="CoroUtil" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="CoroUtil" 
+                       data-full="CoroUtil">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">CoroUtil</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create Big Cannons" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create Big Cannons" 
+                       data-full="Create Big Cannons">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Create Big Cannons</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create Deco" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create Deco" 
+                       data-full="Create Deco">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Create Deco</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create Diesel Generators" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create Diesel Generators" 
+                       data-full="Create Diesel Generators (https://www.curseforge.com/minecraft/mc-mods/create-diesel-generators)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/create-diesel-generators" target="_blank" class="mod-name">Create Diesel Generators</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create Ender Transmission" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create Ender Transmission" 
+                       data-full="Create Ender Transmission">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Create Ender Transmission</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create Mechanical Extruder" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create Mechanical Extruder" 
+                       data-full="Create Mechanical Extruder">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Create Mechanical Extruder</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create Recycling" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create Recycling" 
+                       data-full="Create Recycling (https://www.youtube.com/@nocubemc)">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <a href="https://www.youtube.com/@nocubemc" target="_blank" class="mod-name">Create Recycling</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create: Bells &amp; Whistles" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create: Bells &amp; Whistles" 
+                       data-full="Create: Bells &amp; Whistles">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Create: Bells &amp; Whistles</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create: Connected" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create: Connected" 
+                       data-full="Create: Connected (https://github.com/hlysine/create_connected)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/hlysine/create_connected" target="_blank" class="mod-name">Create: Connected</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create: Copycats+" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create: Copycats+" 
+                       data-full="Create: Copycats+ (https://github.com/copycats-plus/copycats)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/copycats-plus/copycats" target="_blank" class="mod-name">Create: Copycats+</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create: Design n&#x27; Decor" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create: Design n&#x27; Decor" 
+                       data-full="Create: Design n&#x27; Decor">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Create: Design n&#x27; Decor</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create: Interactive" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create: Interactive" 
+                       data-full="Create: Interactive">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Create: Interactive</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create: Numismatics" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create: Numismatics" 
+                       data-full="Create: Numismatics">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Create: Numismatics</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create: Power Loader" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create: Power Loader" 
+                       data-full="Create: Power Loader (https://github.com/hlysine/create_power_loader)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/hlysine/create_power_loader" target="_blank" class="mod-name">Create: Power Loader</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create: Propulsion" 
+             data-platform="modrinth" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create: Propulsion" 
+                       data-full="Create: Propulsion (https://modrinth.com/mod/create-propulsion)">
+            </label>
+            <span class="platform-icon">📦</span>
+            <div class="mod-info">
+                <a href="https://modrinth.com/mod/create-propulsion" target="_blank" class="mod-name">Create: Propulsion</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">modrinth</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create: Radars" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create: Radars" 
+                       data-full="Create: Radars">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Create: Radars</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create: TrainUtilities" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create: TrainUtilities" 
+                       data-full="Create: TrainUtilities">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Create: TrainUtilities</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Create: Tweaked Controllers" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Create: Tweaked Controllers" 
+                       data-full="Create: Tweaked Controllers (https://github.com/getItemFromBlock/Create-Tweaked-Controllers)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/getItemFromBlock/Create-Tweaked-Controllers" target="_blank" class="mod-name">Create: Tweaked Controllers</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="CreativeCore" 
+             data-platform="modrinth" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="CreativeCore" 
+                       data-full="CreativeCore (https://modrinth.com/mod/creativecore)">
+            </label>
+            <span class="platform-icon">📦</span>
+            <div class="mod-info">
+                <a href="https://modrinth.com/mod/creativecore" target="_blank" class="mod-name">CreativeCore</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">modrinth</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Critters and Companions" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Critters and Companions" 
+                       data-full="Critters and Companions">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Critters and Companions</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Cuisine Delight" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Cuisine Delight" 
+                       data-full="Cuisine Delight">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Cuisine Delight</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Cull Less Leaves Reforged" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Cull Less Leaves Reforged" 
+                       data-full="Cull Less Leaves Reforged">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Cull Less Leaves Reforged</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Cut Through" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Cut Through" 
+                       data-full="Cut Through (https://github.com/Fuzss/cutthrough)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/Fuzss/cutthrough" target="_blank" class="mod-name">Cut Through</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Decocraft" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Decocraft" 
+                       data-full="Decocraft">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Decocraft</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Dragon Mounts: Legacy" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Dragon Mounts: Legacy" 
+                       data-full="Dragon Mounts: Legacy">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Dragon Mounts: Legacy</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Dragonseeker" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Dragonseeker" 
+                       data-full="Dragonseeker">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Dragonseeker</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Embeddium Extra" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Embeddium Extra" 
+                       data-full="Embeddium Extra (https://curseforge.com/minecraft/mc-mods/rubidium-extra)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://curseforge.com/minecraft/mc-mods/rubidium-extra" target="_blank" class="mod-name">Embeddium Extra</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Embers Rekindled" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Embers Rekindled" 
+                       data-full="Embers Rekindled">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Embers Rekindled</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Enigmatic Addons" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Enigmatic Addons" 
+                       data-full="Enigmatic Addons">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Enigmatic Addons</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Enigmatic Legacy" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Enigmatic Legacy" 
+                       data-full="Enigmatic Legacy (https://www.curseforge.com/minecraft/mc-mods/enigmatic-legacy)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/enigmatic-legacy" target="_blank" class="mod-name">Enigmatic Legacy</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Enigmatic Legacy Tweak" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Enigmatic Legacy Tweak" 
+                       data-full="Enigmatic Legacy Tweak">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Enigmatic Legacy Tweak</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Fallen Gems &amp; Affixes" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Fallen Gems &amp; Affixes" 
+                       data-full="Fallen Gems &amp; Affixes (https://github.com/KiraKayn/Fallen-Gems-Affixes)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/KiraKayn/Fallen-Gems-Affixes" target="_blank" class="mod-name">Fallen Gems &amp; Affixes</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="FantasticalOrigins" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="FantasticalOrigins" 
+                       data-full="FantasticalOrigins">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">FantasticalOrigins</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="FastBoot" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="FastBoot" 
+                       data-full="FastBoot (https://www.curseforge.com/minecraft/mc-mods/fastboot)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/fastboot" target="_blank" class="mod-name">FastBoot</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Faunify" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Faunify" 
+                       data-full="Faunify">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Faunify</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Feywild" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Feywild" 
+                       data-full="Feywild">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Feywild</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Flerovium" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Flerovium" 
+                       data-full="Flerovium">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Flerovium</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="GPUTape" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="GPUTape" 
+                       data-full="GPUTape">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">GPUTape</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Goety" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Goety" 
+                       data-full="Goety (https://github.com/Polarice3/Goety-2)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/Polarice3/Goety-2" target="_blank" class="mod-name">Goety</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Goety Cataclysm" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Goety Cataclysm" 
+                       data-full="Goety Cataclysm (https://github.com/Polarice3/Goety_Cataclysm)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/Polarice3/Goety_Cataclysm" target="_blank" class="mod-name">Goety Cataclysm</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Goety and Spillage" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Goety and Spillage" 
+                       data-full="Goety and Spillage">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Goety and Spillage</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Gpu memory leak fix" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Gpu memory leak fix" 
+                       data-full="Gpu memory leak fix">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Gpu memory leak fix</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Hex Casting" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Hex Casting" 
+                       data-full="Hex Casting (https://github.com/gamma-delta/HexMod)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/gamma-delta/HexMod" target="_blank" class="mod-name">Hex Casting</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Hexalia" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Hexalia" 
+                       data-full="Hexalia">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Hexalia</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Hexerei" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Hexerei" 
+                       data-full="Hexerei">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Hexerei</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Icarus" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Icarus" 
+                       data-full="Icarus (https://curseforge.com/projects/428151)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://curseforge.com/projects/428151" target="_blank" class="mod-name">Icarus</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Ice and Fire" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Ice and Fire" 
+                       data-full="Ice and Fire (https://www.curseforge.com/minecraft/mc-mods/ice-and-fire-dragons)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/ice-and-fire-dragons" target="_blank" class="mod-name">Ice and Fire</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Ice and Fire: Spellbooks" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Ice and Fire: Spellbooks" 
+                       data-full="Ice and Fire: Spellbooks">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Ice and Fire: Spellbooks</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Illage and Spillage: Respillaged" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Illage and Spillage: Respillaged" 
+                       data-full="Illage and Spillage: Respillaged (https://www.curseforge.com/minecraft/mc-mods/illage-and-spillage-finally-ported)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/illage-and-spillage-finally-ported" target="_blank" class="mod-name">Illage and Spillage: Respillaged</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Inline" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Inline" 
+                       data-full="Inline (https://github.com/SamsTheNerd/inline)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/SamsTheNerd/inline" target="_blank" class="mod-name">Inline</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Inventory Pets" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Inventory Pets" 
+                       data-full="Inventory Pets (https://curseforge.com/minecraft/mc-mods/inventory-pets)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://curseforge.com/minecraft/mc-mods/inventory-pets" target="_blank" class="mod-name">Inventory Pets</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Iron Chests" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Iron Chests" 
+                       data-full="Iron Chests (https://minecraft.curseforge.com/projects/iron-chests)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://minecraft.curseforge.com/projects/iron-chests" target="_blank" class="mod-name">Iron Chests</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="JCPlugin-1.17.x-1.20.x-4.0.4-Forge" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="JCPlugin-1.17.x-1.20.x-4.0.4-Forge" 
+                       data-full="JCPlugin-1.17.x-1.20.x-4.0.4-Forge">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">JCPlugin-1.17.x-1.20.x-4.0.4-Forge</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="JEI Integration" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="JEI Integration" 
+                       data-full="JEI Integration (https://curseforge.com/minecraft/mc-mods/jei-integration)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://curseforge.com/minecraft/mc-mods/jei-integration" target="_blank" class="mod-name">JEI Integration</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="KeyBind Bundles" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="KeyBind Bundles" 
+                       data-full="KeyBind Bundles">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">KeyBind Bundles</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="KeybindsPurger" 
+             data-platform="modrinth" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="KeybindsPurger" 
+                       data-full="KeybindsPurger (https://modrinth.com/mod/keybindspurger)">
+            </label>
+            <span class="platform-icon">📦</span>
+            <div class="mod-info">
+                <a href="https://modrinth.com/mod/keybindspurger" target="_blank" class="mod-name">KeybindsPurger</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">modrinth</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Krypton FNP" 
+             data-platform="modrinth" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Krypton FNP" 
+                       data-full="Krypton FNP (https://modrinth.com/project/krypton-fnp)">
+            </label>
+            <span class="platform-icon">📦</span>
+            <div class="mod-info">
+                <a href="https://modrinth.com/project/krypton-fnp" target="_blank" class="mod-name">Krypton FNP</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">modrinth</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="LesRaisins Tactical Equipments" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="LesRaisins Tactical Equipments" 
+                       data-full="LesRaisins Tactical Equipments">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">LesRaisins Tactical Equipments</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="LesRaisinsAddon" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="LesRaisinsAddon" 
+                       data-full="LesRaisinsAddon">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">LesRaisinsAddon</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Lethality" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Lethality" 
+                       data-full="Lethality">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Lethality</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Lodestone" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Lodestone" 
+                       data-full="Lodestone">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Lodestone</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Mantle" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Mantle" 
+                       data-full="Mantle (https://minecraft.curseforge.com/projects/mantle)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://minecraft.curseforge.com/projects/mantle" target="_blank" class="mod-name">Mantle</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Mc2Discord" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Mc2Discord" 
+                       data-full="Mc2Discord (https://www.curseforge.com/minecraft/mc-mods/mc2discord)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/mc2discord" target="_blank" class="mod-name">Mc2Discord</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Mekanism Covers" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Mekanism Covers" 
+                       data-full="Mekanism Covers">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Mekanism Covers</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Mekanism Extras" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Mekanism Extras" 
+                       data-full="Mekanism Extras">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Mekanism Extras</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Memory Leak Fix" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Memory Leak Fix" 
+                       data-full="Memory Leak Fix">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Memory Leak Fix</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Modern Train Parts" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Modern Train Parts" 
+                       data-full="Modern Train Parts (https://www.curseforge.com/minecraft/mc-mods/create-modern-train-parts)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/create-modern-train-parts" target="_blank" class="mod-name">Modern Train Parts</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Mowzie&#x27;s Cataclysm" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Mowzie&#x27;s Cataclysm" 
+                       data-full="Mowzie&#x27;s Cataclysm">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Mowzie&#x27;s Cataclysm</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Mowzie&#x27;s Mobs" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Mowzie&#x27;s Mobs" 
+                       data-full="Mowzie&#x27;s Mobs (https://www.curseforge.com/minecraft/mc-mods/mowzies-mobs)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/mowzies-mobs" target="_blank" class="mod-name">Mowzie&#x27;s Mobs</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Noisium" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Noisium" 
+                       data-full="Noisium (https://github.com/Steveplays28/noisium)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/Steveplays28/noisium" target="_blank" class="mod-name">Noisium</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Not Enough Recipe Book" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Not Enough Recipe Book" 
+                       data-full="Not Enough Recipe Book">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Not Enough Recipe Book</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="NotEnoughAnimations" 
+             data-platform="modrinth" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="NotEnoughAnimations" 
+                       data-full="NotEnoughAnimations (https://modrinth.com/mod/not-enough-animations)">
+            </label>
+            <span class="platform-icon">📦</span>
+            <div class="mod-info">
+                <a href="https://modrinth.com/mod/not-enough-animations" target="_blank" class="mod-name">NotEnoughAnimations</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">modrinth</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="OctoLib" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="OctoLib" 
+                       data-full="OctoLib">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">OctoLib</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Origins" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Origins" 
+                       data-full="Origins">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Origins</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="PAUCAL" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="PAUCAL" 
+                       data-full="PAUCAL">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">PAUCAL</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Pam&#x27;s HarvestCraft 2 - Crops" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Pam&#x27;s HarvestCraft 2 - Crops" 
+                       data-full="Pam&#x27;s HarvestCraft 2 - Crops">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Pam&#x27;s HarvestCraft 2 - Crops</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Pam&#x27;s HarvestCraft 2 - Food Core" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Pam&#x27;s HarvestCraft 2 - Food Core" 
+                       data-full="Pam&#x27;s HarvestCraft 2 - Food Core">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Pam&#x27;s HarvestCraft 2 - Food Core</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Pam&#x27;s HarvestCraft 2 - Food Extended" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Pam&#x27;s HarvestCraft 2 - Food Extended" 
+                       data-full="Pam&#x27;s HarvestCraft 2 - Food Extended">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Pam&#x27;s HarvestCraft 2 - Food Extended</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Pam&#x27;s HarvestCraft 2 - Trees" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Pam&#x27;s HarvestCraft 2 - Trees" 
+                       data-full="Pam&#x27;s HarvestCraft 2 - Trees">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Pam&#x27;s HarvestCraft 2 - Trees</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="ParCool!" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="ParCool!" 
+                       data-full="ParCool! (https://www.curseforge.com/minecraft/mc-mods/parcool)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/parcool" target="_blank" class="mod-name">ParCool!</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="ParCool+ / Compatibility Addon" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="ParCool+ / Compatibility Addon" 
+                       data-full="ParCool+ / Compatibility Addon">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">ParCool+ / Compatibility Addon</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Puzzles Lib" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Puzzles Lib" 
+                       data-full="Puzzles Lib (https://github.com/Fuzss/puzzleslib)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/Fuzss/puzzleslib" target="_blank" class="mod-name">Puzzles Lib</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="RAC-Compat" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="RAC-Compat" 
+                       data-full="RAC-Compat (https://www.curseforge.com/minecraft/mc-mods/rac-compat)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/rac-compat" target="_blank" class="mod-name">RAC-Compat</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="RAM-Compat" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="RAM-Compat" 
+                       data-full="RAM-Compat (https://www.curseforge.com/minecraft/mc-mods/ram-compat)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/ram-compat" target="_blank" class="mod-name">RAM-Compat</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="RAR-Compat" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="RAR-Compat" 
+                       data-full="RAR-Compat (https://www.curseforge.com/minecraft/mc-mods/rar-compat)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/rar-compat" target="_blank" class="mod-name">RAR-Compat</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="RPG Origins" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="RPG Origins" 
+                       data-full="RPG Origins">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">RPG Origins</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Rats" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Rats" 
+                       data-full="Rats (https://www.curseforge.com/minecraft/mc-mods/rats)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/rats" target="_blank" class="mod-name">Rats</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Relics" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Relics" 
+                       data-full="Relics (https://www.curseforge.com/minecraft/mc-mods/relics-mod)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/relics-mod" target="_blank" class="mod-name">Relics</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Roots Classic" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Roots Classic" 
+                       data-full="Roots Classic (https://www.curseforge.com/minecraft/mc-mods/roots-classic)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/roots-classic" target="_blank" class="mod-name">Roots Classic</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Saturn" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Saturn" 
+                       data-full="Saturn (https://legacy.curseforge.com/minecraft/mc-mods/saturn)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://legacy.curseforge.com/minecraft/mc-mods/saturn" target="_blank" class="mod-name">Saturn</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="ScalableCatsForce-3.3.1-build-0-with-library" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="ScalableCatsForce-3.3.1-build-0-with-library" 
+                       data-full="ScalableCatsForce-3.3.1-build-0-with-library">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">ScalableCatsForce-3.3.1-build-0-with-library</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Serene Seasons" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Serene Seasons" 
+                       data-full="Serene Seasons (https://www.curseforge.com/minecraft/mc-mods/serene-seasons)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/serene-seasons" target="_blank" class="mod-name">Serene Seasons</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Serene Seasons - Pam&#x27;s HarvestCraft 2 - Crops Compat" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Serene Seasons - Pam&#x27;s HarvestCraft 2 - Crops Compat" 
+                       data-full="Serene Seasons - Pam&#x27;s HarvestCraft 2 - Crops Compat (https://www.curseforge.com/minecraft/mc-mods/serene-seasons-pams-harvestcraft-2-crops-compat)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/serene-seasons-pams-harvestcraft-2-crops-compat" target="_blank" class="mod-name">Serene Seasons - Pam&#x27;s HarvestCraft 2 - Crops Compat</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Serene Seasons - Pam&#x27;s HarvestCraft 2 - Trees Compat" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Serene Seasons - Pam&#x27;s HarvestCraft 2 - Trees Compat" 
+                       data-full="Serene Seasons - Pam&#x27;s HarvestCraft 2 - Trees Compat (https://www.curseforge.com/minecraft/mc-mods/serene-seasons-pams-harvestcraft-2-trees-compat)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/serene-seasons-pams-harvestcraft-2-trees-compat" target="_blank" class="mod-name">Serene Seasons - Pam&#x27;s HarvestCraft 2 - Trees Compat</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Serene Seasons Fix" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Serene Seasons Fix" 
+                       data-full="Serene Seasons Fix">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Serene Seasons Fix</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Silent Compat" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Silent Compat" 
+                       data-full="Silent Compat">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Silent Compat</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Silent&#x27;s Gems: Base" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Silent&#x27;s Gems: Base" 
+                       data-full="Silent&#x27;s Gems: Base (https://www.curseforge.com/minecraft/mc-mods/silents-gems)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/silents-gems" target="_blank" class="mod-name">Silent&#x27;s Gems: Base</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="SimpleBackups-1.20.1-3.1.8.jar.DSIABLED" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="SimpleBackups-1.20.1-3.1.8.jar.DSIABLED" 
+                       data-full="SimpleBackups-1.20.1-3.1.8.jar.DSIABLED">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">SimpleBackups-1.20.1-3.1.8.jar.DSIABLED</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Smooth Boot" 
+             data-platform="modrinth" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Smooth Boot" 
+                       data-full="Smooth Boot (Reloaded) (https://modrinth.com/mod/smooth-boot-reloaded)">
+            </label>
+            <span class="platform-icon">📦</span>
+            <div class="mod-info">
+                <a href="Reloaded) (https://modrinth.com/mod/smooth-boot-reloaded" target="_blank" class="mod-name">Smooth Boot</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">modrinth</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Sons of Sins" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Sons of Sins" 
+                       data-full="Sons of Sins (https://legacy.curseforge.com/minecraft/mc-mods/sons-of-sins)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://legacy.curseforge.com/minecraft/mc-mods/sons-of-sins" target="_blank" class="mod-name">Sons of Sins</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="T.O Magic &#x27;n Extras" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="T.O Magic &#x27;n Extras" 
+                       data-full="T.O Magic &#x27;n Extras (https://www.curseforge.com/minecraft/mc-mods/to-tweaks-irons-spells)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/to-tweaks-irons-spells" target="_blank" class="mod-name">T.O Magic &#x27;n Extras</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Tameable Beasts" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Tameable Beasts" 
+                       data-full="Tameable Beasts">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Tameable Beasts</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Terramity" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Terramity" 
+                       data-full="Terramity (https://www.curseforge.com/minecraft/mc-mods/terramity)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/terramity" target="_blank" class="mod-name">Terramity</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Timeless &amp; Classics Guns: Zero" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Timeless &amp; Classics Guns: Zero" 
+                       data-full="Timeless &amp; Classics Guns: Zero">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Timeless &amp; Classics Guns: Zero</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Tinkers&#x27; Construct" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Tinkers&#x27; Construct" 
+                       data-full="Tinkers&#x27; Construct (https://www.curseforge.com/minecraft/mc-mods/tinkers-construct)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/tinkers-construct" target="_blank" class="mod-name">Tinkers&#x27; Construct</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Tinkers&#x27; Integrations and Tweaks" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Tinkers&#x27; Integrations and Tweaks" 
+                       data-full="Tinkers&#x27; Integrations and Tweaks (https://github.com/wendall911/TCIntegrations)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/wendall911/TCIntegrations" target="_blank" class="mod-name">Tinkers&#x27; Integrations and Tweaks</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Too Fast" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Too Fast" 
+                       data-full="Too Fast (https://minecraft.curseforge.com/projects/too-fast)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://minecraft.curseforge.com/projects/too-fast" target="_blank" class="mod-name">Too Fast</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Trackwork Mod" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Trackwork Mod" 
+                       data-full="Trackwork Mod">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Trackwork Mod</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="TxniLib" 
+             data-platform="github" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="TxniLib" 
+                       data-full="TxniLib (https://github.com/txnimc/TxniLib/)">
+            </label>
+            <span class="platform-icon">🐙</span>
+            <div class="mod-info">
+                <a href="https://github.com/txnimc/TxniLib/" target="_blank" class="mod-name">TxniLib</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">github</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="VMinus" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="VMinus" 
+                       data-full="VMinus (https://curseforge.com/minecraft/mc-mods/v-minus)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://curseforge.com/minecraft/mc-mods/v-minus" target="_blank" class="mod-name">VMinus</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="VS Addition" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="VS Addition" 
+                       data-full="VS Addition">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">VS Addition</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="VS Eureka Mod" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="VS Eureka Mod" 
+                       data-full="VS Eureka Mod">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">VS Eureka Mod</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="VS Tournament Mod" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="VS Tournament Mod" 
+                       data-full="VS Tournament Mod">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">VS Tournament Mod</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Valkyrien Skies 2" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Valkyrien Skies 2" 
+                       data-full="Valkyrien Skies 2">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">Valkyrien Skies 2</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Warium" 
+             data-platform="mcreator" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Warium" 
+                       data-full="Warium (https://mcreator.net)">
+            </label>
+            <span class="platform-icon">⚒️</span>
+            <div class="mod-info">
+                <a href="https://mcreator.net" target="_blank" class="mod-name">Warium</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">mcreator</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Warium Ponder" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Warium Ponder" 
+                       data-full="Warium Ponder (https://www.curseforge.com/minecraft/mc-mods/warium-ponder)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/warium-ponder" target="_blank" class="mod-name">Warium Ponder</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="Warium_VS" 
+             data-platform="mcreator" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="Warium_VS" 
+                       data-full="Warium_VS (https://mcreator.net)">
+            </label>
+            <span class="platform-icon">⚒️</span>
+            <div class="mod-info">
+                <a href="https://mcreator.net" target="_blank" class="mod-name">Warium_VS</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">mcreator</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="What Are They Up To" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="What Are They Up To" 
+                       data-full="What Are They Up To">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">What Are They Up To</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="YUNG&#x27;s Bridges" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="YUNG&#x27;s Bridges" 
+                       data-full="YUNG&#x27;s Bridges (https://www.curseforge.com/minecraft/mc-mods/yungs-bridges)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/yungs-bridges" target="_blank" class="mod-name">YUNG&#x27;s Bridges</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="YUNG&#x27;s Cave Biomes" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="YUNG&#x27;s Cave Biomes" 
+                       data-full="YUNG&#x27;s Cave Biomes (https://www.curseforge.com/minecraft/mc-mods/yungs-cave-biomes)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/minecraft/mc-mods/yungs-cave-biomes" target="_blank" class="mod-name">YUNG&#x27;s Cave Biomes</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="[Let&#x27;s Do] API" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="[Let&#x27;s Do] API" 
+                       data-full="[Let&#x27;s Do] API">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">[Let&#x27;s Do] API</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="[Let&#x27;s Do] Bakery" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="[Let&#x27;s Do] Bakery" 
+                       data-full="[Let&#x27;s Do] Bakery">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">[Let&#x27;s Do] Bakery</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="[Let&#x27;s Do] Brewery" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="[Let&#x27;s Do] Brewery" 
+                       data-full="[Let&#x27;s Do] Brewery">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">[Let&#x27;s Do] Brewery</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="[Let&#x27;s Do] Candlelight" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="[Let&#x27;s Do] Candlelight" 
+                       data-full="[Let&#x27;s Do] Candlelight">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">[Let&#x27;s Do] Candlelight</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="[Let&#x27;s Do] Farm &amp; Charm" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="[Let&#x27;s Do] Farm &amp; Charm" 
+                       data-full="[Let&#x27;s Do] Farm &amp; Charm">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">[Let&#x27;s Do] Farm &amp; Charm</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="[Let&#x27;s Do] HerbalBrews" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="[Let&#x27;s Do] HerbalBrews" 
+                       data-full="[Let&#x27;s Do] HerbalBrews">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">[Let&#x27;s Do] HerbalBrews</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="[Let&#x27;s Do] Vinery" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="[Let&#x27;s Do] Vinery" 
+                       data-full="[Let&#x27;s Do] Vinery">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">[Let&#x27;s Do] Vinery</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="chisels-and-bits" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="chisels-and-bits" 
+                       data-full="chisels-and-bits">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">chisels-and-bits</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="chunksending mod" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="chunksending mod" 
+                       data-full="chunksending mod">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">chunksending mod</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="clientcrafting mod" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="clientcrafting mod" 
+                       data-full="clientcrafting mod">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">clientcrafting mod</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="iChunUtil" 
+             data-platform="curseforge" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="iChunUtil" 
+                       data-full="iChunUtil (https://www.curseforge.com/members/ohaiichun/projects)">
+            </label>
+            <span class="platform-icon">🔥</span>
+            <div class="mod-info">
+                <a href="https://www.curseforge.com/members/ohaiichun/projects" target="_blank" class="mod-name">iChunUtil</a>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">curseforge</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="kotlinforforge-4.11.0-all" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="kotlinforforge-4.11.0-all" 
+                       data-full="kotlinforforge-4.11.0-all">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">kotlinforforge-4.11.0-all</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="lazyyyyy-lexforge-core-0.14.17" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="lazyyyyy-lexforge-core-0.14.17" 
+                       data-full="lazyyyyy-lexforge-core-0.14.17">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">lazyyyyy-lexforge-core-0.14.17</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="mcmouser-1.20-forge-1.0.0" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="mcmouser-1.20-forge-1.0.0" 
+                       data-full="mcmouser-1.20-forge-1.0.0">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">mcmouser-1.20-forge-1.0.0</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mod-card added" 
+             data-name="respawningdungeons mod" 
+             data-platform="other" 
+             data-status="added">
+            <label class="mod-checkbox">
+                <input type="checkbox" class="mod-checkbox" 
+                       data-name="respawningdungeons mod" 
+                       data-full="respawningdungeons mod">
+            </label>
+            <span class="platform-icon">🔗</span>
+            <div class="mod-info">
+                <span class="mod-name">respawningdungeons mod</span>
+                <div class="mod-meta">
+                    <span class="mod-status added">added</span>
+                    <span class="mod-platform">other</span>
+                </div>
+            </div>
+        </div>
+        
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="action-bar">
+        <div class="selection-info">
+            <span id="selection-info">0 of 0 selected</span>
+        </div>
+        <div class="export-controls" id="export-controls">
+            <button id="copy-discord" class="export-button">� Copy for Discord</button>
+        </div>
+    </div>
+
+    <script>
+    
+class ModComparison {
+  constructor() {
+    this.mods = {};
+    this.selectedMods = new Set();
+    this.currentView = 'removed';
+    this.searchQuery = '';
+    this.filters = {
+      platforms: new Set(),
+      statuses: new Set()
+    };
+    this.theme = localStorage.getItem('theme') || 'light';
+    this.viewMode = 'list';
+    
+    this.init();
+  }
+  
+  init() {
+    this.loadTheme();
+    this.bindEvents();
+    this.updateDisplay();
+    this.updateStats();
+    this.initKeyboardShortcuts();
+  }
+  
+  loadTheme() {
+    document.body.classList.toggle('dark-theme', this.theme === 'dark');
+  }
+  
+  bindEvents() {
+    // Theme toggle
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      this.toggleTheme();
+    });
+    
+    // Tab navigation
+    document.querySelectorAll('.tab-button').forEach(button => {
+      button.addEventListener('click', (e) => {
+        this.switchTab(e.target.dataset.tab);
+      });
+    });
+    
+    // Search
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      this.searchQuery = e.target.value.toLowerCase();
+      this.filterMods();
+    });
+    
+    // Bulk actions
+    document.getElementById('select-all').addEventListener('click', () => {
+      this.selectAll();
+    });
+    
+    document.getElementById('select-none').addEventListener('click', () => {
+      this.selectNone();
+    });
+    
+    document.getElementById('invert-selection').addEventListener('click', () => {
+      this.invertSelection();
+    });
+    
+    // View toggle
+    document.querySelectorAll('.view-toggle').forEach(button => {
+      button.addEventListener('click', (e) => {
+        this.setViewMode(e.target.dataset.view);
+      });
+    });
+    
+    // Export buttons
+    document.getElementById('copy-discord').addEventListener('click', () => {
+      this.exportSelectedForDiscord();
+    });
+    
+    // Platform filters
+    document.querySelectorAll('.platform-filter').forEach(checkbox => {
+      checkbox.addEventListener('change', (e) => {
+        this.togglePlatformFilter(e.target.value, e.target.checked);
+      });
+    });
+    
+    // Mod selection
+    document.addEventListener('change', (e) => {
+      if (e.target.classList.contains('mod-checkbox')) {
+        this.toggleModSelection(e.target);
+      }
+    });
+  }
+  
+  toggleTheme() {
+    this.theme = this.theme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('theme', this.theme);
+    this.loadTheme();
+  }
+  
+  switchTab(tab) {
+    this.currentView = tab;
+    
+    // Update active tab
+    document.querySelectorAll('.tab-button').forEach(button => {
+      button.classList.toggle('active', button.dataset.tab === tab);
+    });
+    
+    this.updateDisplay();
+  }
+  
+  filterMods() {
+    const modCards = document.querySelectorAll('.mod-card');
+    let visibleCount = 0;
+    
+    modCards.forEach(card => {
+      const name = card.dataset.name.toLowerCase();
+      const platform = card.dataset.platform;
+      const status = card.dataset.status;
+      
+      const matchesSearch = !this.searchQuery || name.includes(this.searchQuery);
+      const matchesPlatform = this.filters.platforms.size === 0 || 
+                             this.filters.platforms.has(platform);
+      const matchesStatus = this.filters.statuses.size === 0 || 
+                           this.filters.statuses.has(status);
+      const matchesTab = status === this.currentView;
+      
+      const isVisible = matchesSearch && matchesPlatform && matchesStatus && matchesTab;
+      card.style.display = isVisible ? 'flex' : 'none';
+      
+      if (isVisible) visibleCount++;
+    });
+    
+    this.updateSelectionInfo();
+    this.updateExportButtonVisibility();
+  }
+  
+  updateDisplay() {
+    this.filterMods();
+    this.updateTabCounts();
+  }
+  
+  updateTabCounts() {
+    const counts = {
+      removed: document.querySelectorAll('[data-status="removed"]').length,
+      added: document.querySelectorAll('[data-status="added"]').length
+    };
+    
+    Object.entries(counts).forEach(([tab, count]) => {
+      const countEl = document.querySelector(`[data-tab="${tab}"] .tab-count`);
+      if (countEl) {
+        countEl.textContent = count;
+      }
+    });
+  }
+  
+  togglePlatformFilter(platform, checked) {
+    if (checked) {
+      this.filters.platforms.add(platform);
+    } else {
+      this.filters.platforms.delete(platform);
+    }
+    this.filterMods();
+  }
+  
+  toggleModSelection(checkbox) {
+    const modData = {
+      name: checkbox.dataset.name,
+      full: checkbox.dataset.full
+    };
+    
+    if (checkbox.checked) {
+      this.selectedMods.add(JSON.stringify(modData));
+    } else {
+      this.selectedMods.delete(JSON.stringify(modData));
+    }
+    
+    this.updateSelectionInfo();
+  }
+  
+  selectAll() {
+    const visibleCheckboxes = document.querySelectorAll('.mod-card:not([style*="display: none"]) .mod-checkbox');
+    visibleCheckboxes.forEach(checkbox => {
+      checkbox.checked = true;
+      this.toggleModSelection(checkbox);
+    });
+  }
+  
+  selectNone() {
+    document.querySelectorAll('.mod-checkbox').forEach(checkbox => {
+      checkbox.checked = false;
+    });
+    this.selectedMods.clear();
+    this.updateSelectionInfo();
+  }
+  
+  invertSelection() {
+    const visibleCheckboxes = document.querySelectorAll('.mod-card:not([style*="display: none"]) .mod-checkbox');
+    visibleCheckboxes.forEach(checkbox => {
+      checkbox.checked = !checkbox.checked;
+      this.toggleModSelection(checkbox);
+    });
+  }
+  
+  updateSelectionInfo() {
+    const selected = this.selectedMods.size;
+    const visible = document.querySelectorAll('.mod-card:not([style*="display: none"])').length;
+    const total = document.querySelectorAll('.mod-card').length;
+    
+    document.getElementById('selection-info').textContent = 
+      `${selected} of ${visible} selected (${total} total)`;
+  }
+  
+  setViewMode(mode) {
+    this.viewMode = mode;
+    document.querySelectorAll('.view-toggle').forEach(button => {
+      button.classList.toggle('active', button.dataset.view === mode);
+    });
+    
+    // Update display based on view mode
+    const modList = document.querySelector('.mod-list');
+    modList.classList.toggle('grid-view', mode === 'grid');
+    modList.classList.toggle('compact-view', mode === 'compact');
+  }
+  
+  exportSelectedForDiscord() {
+    if (this.selectedMods.size === 0) {
+      alert('No mods selected for export!');
+      return;
+    }
+    
+    const selectedData = Array.from(this.selectedMods).map(item => JSON.parse(item));
+    let output = '';
+    
+    // Format for Discord: [Mod Name](URL) or just Mod Name if no URL
+    output = selectedData.map(mod => {
+      if (mod.full.includes('(')) {
+        const match = mod.full.match(/^(.+?)\s*\((.+?)\)$/);
+        if (match) {
+          return `[${match[1].trim()}](${match[2].trim()})`;
+        }
+      }
+      return mod.name;
+    }).join('\n');
+    
+    this.copyToClipboard(output);
+    this.showNotification(`Copied ${this.selectedMods.size} mods for Discord`);
+  }
+  
+  updateExportButtonVisibility() {
+    const exportControls = document.getElementById('export-controls');
+    // Only show export button on removed tab
+    if (this.currentView === 'removed') {
+      exportControls.style.display = 'flex';
+    } else {
+      exportControls.style.display = 'none';
+    }
+  }
+  
+  copyToClipboard(text) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text);
+    } else {
+      // Fallback for older browsers
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+  }
+  
+  showNotification(message) {
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.textContent = message;
+    notification.style.cssText = `
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--color-success);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-card);
+      z-index: 10000;
+      animation: slideIn 0.3s ease;
+    `;
+    
+    document.body.appendChild(notification);
+    setTimeout(() => {
+      notification.remove();
+    }, 3000);
+  }
+  
+  updateStats() {
+    // This would be populated with actual statistics from the data
+    // For now, it's handled in the HTML generation
+  }
+  
+  initKeyboardShortcuts() {
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        switch (e.key.toLowerCase()) {
+          case 'a':
+            e.preventDefault();
+            this.selectAll();
+            break;
+          case 'c':
+            if (this.selectedMods.size > 0) {
+              e.preventDefault();
+              this.exportSelected('urls');
+            }
+            break;
+          case 'f':
+            e.preventDefault();
+            document.getElementById('search-input').focus();
+            break;
+        }
+      } else if (e.key === 'Escape') {
+        this.selectNone();
+        document.getElementById('search-input').value = '';
+        this.searchQuery = '';
+        this.filterMods();
+      }
+    });
+  }
+}
+
+// Initialize the application when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+  new ModComparison();
+});
+
+// Add CSS animation for notifications
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes slideIn {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+`;
+document.head.appendChild(style);
+
+    </script>
+</body>
+</html>
